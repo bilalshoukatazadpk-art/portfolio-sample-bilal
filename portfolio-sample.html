@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Bilal Shoukat Azad — Portfolio Sample</title>
+<meta name="description" content="A brand-new portfolio sample for Bilal Shoukat Azad, researcher and writer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Libre+Caslon+Text:ital@0;1&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e14; --bg2:#0e141f; --panel:#111a28; --line:rgba(232,220,195,.14);
+  --ink:#f2ecdd; --muted:#a7b0bf; --gold:#d9a441; --gold2:#f0c56b; --teal:#2dd4bf;
+  --card:#101927; --shadow:0 24px 60px rgba(0,0,0,.45);
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#f4f1e8; --bg2:#ece7d9; --panel:#fffdf6; --line:rgba(20,26,38,.14);
+    --ink:#141a26; --muted:#5b6575; --gold:#a9761c; --gold2:#c08c26; --teal:#0d9488;
+    --card:#fffdf6; --shadow:0 24px 50px rgba(60,50,20,.14); }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Sora",system-ui,sans-serif;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));line-height:1.6}
+body.urdu{font-family:"Noto Nastaliq Urdu","Sora",serif;line-height:2.1}
+::selection{background:var(--gold);color:#141a26}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;min-height:40px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.serif{font-family:"Libre Caslon Text",serif;font-style:italic;font-weight:400}
+body.urdu .serif{font-family:"Noto Nastaliq Urdu",serif;font-style:normal}
+
+/* ---------- Nav ---------- */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1180px,calc(100% - 28px));
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px 10px 20px;
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px);
+  border:1px solid var(--line);border-radius:999px}
+.logo{font-weight:800;letter-spacing:.14em;font-size:.82rem;white-space:nowrap}
+.logo b{color:var(--gold)}
+.navlinks{display:flex;gap:4px}
+.navlinks a{padding:9px 14px;border-radius:999px;font-size:.86rem;color:var(--muted);transition:.25s}
+.navlinks a:hover{color:var(--ink);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.navright{display:flex;gap:8px;align-items:center}
+.langbtn{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;
+  padding:8px 16px;font-size:.84rem;font-weight:600;transition:.25s}
+.langbtn:hover{border-color:var(--gold);color:var(--gold2)}
+.cta{background:var(--gold);color:#171207;border:none;border-radius:999px;padding:10px 20px;
+  font-weight:700;font-size:.86rem;transition:.25s;white-space:nowrap}
+.cta:hover{background:var(--gold2);transform:translateY(-1px)}
+@media(max-width:820px){.navlinks{display:none}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  padding:130px 0 70px;overflow:hidden}
+#stars{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+.hero-glow{position:absolute;width:640px;height:640px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,color-mix(in srgb,var(--gold) 20%,transparent),transparent 65%);
+  top:-180px;inset-inline-end:-140px;filter:blur(10px)}
+.hero-inner{position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;
+  padding:7px 16px;font-size:.8rem;color:var(--muted);letter-spacing:.06em;margin-bottom:30px;
+  background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--teal) 55%,transparent)}50%{box-shadow:0 0 0 8px transparent}}
+h1{font-size:clamp(3rem,10.5vw,7.6rem);line-height:1.04;font-weight:800;letter-spacing:-.02em;text-transform:uppercase}
+body.urdu h1{text-transform:none;line-height:1.7;font-size:clamp(2.4rem,8vw,5.4rem)}
+h1 .line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+h1 .line>span{display:inline-block;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+h1 .line:nth-child(2)>span{animation-delay:.14s}
+h1 .line:nth-child(3)>span{animation-delay:.28s}
+@keyframes rise{from{transform:translateY(110%)}to{transform:translateY(0)}}
+h1 .outline{color:transparent;-webkit-text-stroke:2px var(--gold)}
+h1 .serif{text-transform:none;color:var(--gold2);letter-spacing:0}
+.roleline{margin-top:30px;font-size:clamp(1.05rem,2.6vw,1.45rem);color:var(--muted);max-width:640px}
+.roleline .rot{color:var(--ink);font-weight:700;border-bottom:2px solid var(--gold);padding-bottom:2px;
+  display:inline-block;min-width:9ch;transition:opacity .35s,transform .35s}
+.roleline .rot.swap{opacity:0;transform:translateY(8px)}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:15px 30px;font-weight:700;
+  font-size:.95rem;transition:.25s;border:1px solid transparent}
+.btn-gold{background:var(--gold);color:#171207}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 14px 34px color-mix(in srgb,var(--gold) 35%,transparent)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:color-mix(in srgb,var(--bg) 40%,transparent)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.hero-stats{display:flex;gap:0;flex-wrap:wrap;margin-top:64px;border-top:1px solid var(--line)}
+.stat{padding:22px 34px 4px 0;margin-inline-end:34px}
+.stat .num{font-size:2.3rem;font-weight:800;color:var(--gold2);line-height:1}
+.stat .lbl{font-size:.82rem;color:var(--muted);margin-top:6px;letter-spacing:.04em}
+.scrollhint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--muted);
+  font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;z-index:2;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
+@media(max-width:640px){.stat{flex:1 1 42%;padding-inline-end:8px;margin-inline-end:0}.stat .num{font-size:1.7rem}}
+
+/* ---------- Marquee ---------- */
+.marquee{border-block:1px solid var(--line);padding:18px 0;overflow:hidden;background:var(--bg2)}
+.mq-track{display:flex;gap:0;width:max-content;animation:mq 30s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-track span{font-size:1.05rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  padding:0 26px;white-space:nowrap;color:var(--muted)}
+body.urdu .mq-track span{text-transform:none;letter-spacing:0}
+.mq-track span i{color:var(--gold);font-style:normal;padding-inline-end:52px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- Sections ---------- */
+section{padding:110px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:52px}
+.sec-kicker{color:var(--gold);font-size:.8rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;margin-bottom:14px}
+body.urdu .sec-kicker{letter-spacing:0;text-transform:none}
+h2{font-size:clamp(2rem,5.4vw,3.4rem);font-weight:800;line-height:1.12;letter-spacing:-.01em}
+body.urdu h2{line-height:1.8}
+h2 .serif{color:var(--gold2)}
+.sec-note{color:var(--muted);max-width:380px;font-size:.98rem}
+.reveal.in{animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+
+/* Manifesto */
+.manifesto{font-size:clamp(1.5rem,3.8vw,2.5rem);font-weight:600;line-height:1.45;max-width:940px}
+body.urdu .manifesto{line-height:2.2}
+.manifesto .w{opacity:.38;transition:opacity .4s}
+.manifesto .w.lit{opacity:1}
+.manifesto .hl{color:var(--gold2)}
+
+/* Work */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+.fbtn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;
+  padding:10px 22px;font-weight:600;font-size:.88rem;transition:.25s}
+.fbtn:hover{color:var(--ink);border-color:var(--gold)}
+.fbtn.on{background:var(--gold);color:#171207;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;
+  transition:transform .35s,border-color .35s,box-shadow .35s;transform-style:preserve-3d;will-change:transform}
+.card:hover{border-color:color-mix(in srgb,var(--gold) 55%,transparent);box-shadow:var(--shadow)}
+.card.hide{display:none}
+.card-art{height:230px;position:relative;overflow:hidden}
+.card-art svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover .card-art svg{transform:scale(1.07) rotate(.6deg)}
+.card-num{position:absolute;top:18px;inset-inline-start:20px;font-size:.8rem;font-weight:700;
+  letter-spacing:.2em;color:rgba(255,255,255,.85);z-index:2}
+.card-body{padding:28px 28px 30px}
+.card-tag{font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--teal)}
+body.urdu .card-tag{letter-spacing:0;text-transform:none}
+.card h3{font-size:1.45rem;font-weight:700;margin:10px 0 10px;line-height:1.3}
+body.urdu .card h3{line-height:1.9}
+.card p{color:var(--muted);font-size:.96rem}
+.card-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{font-size:.76rem;border:1px solid var(--line);border-radius:999px;padding:5px 13px;color:var(--muted)}
+
+/* Capabilities */
+.cap-row{display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:18px;
+  padding:30px 10px;border-top:1px solid var(--line);transition:.3s;position:relative}
+.cap-row:last-child{border-bottom:1px solid var(--line)}
+.cap-row:hover{background:color-mix(in srgb,var(--gold) 6%,transparent);padding-inline-start:22px}
+.cap-idx{color:var(--gold);font-weight:800;font-size:.9rem}
+.cap-row h3{font-size:clamp(1.25rem,3vw,1.8rem);font-weight:700}
+.cap-row p{color:var(--muted);font-size:.94rem;max-width:560px;margin-top:4px}
+.cap-arrow{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;
+  font-size:1.1rem;transition:.3s;flex:none}
+.cap-row:hover .cap-arrow{background:var(--gold);color:#171207;transform:rotate(-45deg)}
+@media(max-width:560px){.cap-row{grid-template-columns:44px 1fr}.cap-arrow{display:none}}
+
+/* Books spotlight */
+.books{background:linear-gradient(140deg,color-mix(in srgb,var(--gold) 16%,var(--bg2)),var(--bg2) 60%);
+  border-block:1px solid var(--line)}
+.books-flex{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+.big10{font-size:clamp(8rem,24vw,15rem);font-weight:800;line-height:.9;color:transparent;
+  -webkit-text-stroke:3px var(--gold);position:relative}
+.books h2{margin-bottom:16px}
+.books p{color:var(--muted);max-width:560px;font-size:1.02rem}
+@media(max-width:760px){.books-flex{grid-template-columns:1fr;gap:10px}}
+
+/* Process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.step{border:1px solid var(--line);border-radius:22px;padding:28px 24px;background:var(--card);transition:.3s}
+.step:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--gold) 50%,transparent)}
+.step .n{font-size:.8rem;font-weight:800;color:var(--gold);letter-spacing:.2em}
+.step h3{margin:14px 0 8px;font-size:1.15rem}
+.step p{color:var(--muted);font-size:.92rem}
+
+/* Start a project */
+.start{background:var(--bg2);border-top:1px solid var(--line)}
+.brief{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+@media(max-width:860px){.brief{grid-template-columns:1fr}}
+.field{margin-bottom:26px}
+.field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:12px}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+.opt{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;
+  padding:11px 20px;font-weight:600;font-size:.88rem;transition:.25s}
+.opt:hover{color:var(--ink);border-color:var(--gold)}
+.opt.on{background:var(--gold);color:#171207;border-color:var(--gold)}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:18px;background:var(--card);
+  color:var(--ink);padding:16px 18px;font:inherit;resize:vertical}
+textarea:focus{outline:2px solid var(--gold);outline-offset:2px}
+.brief-out{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px;position:sticky;top:100px}
+.brief-out h3{font-size:1.1rem;margin-bottom:16px}
+.brief-out pre{white-space:pre-wrap;font-family:inherit;color:var(--muted);font-size:.95rem;line-height:1.75;
+  border:1px dashed var(--line);border-radius:16px;padding:18px;min-height:150px}
+.copybtn{margin-top:18px;width:100%;justify-content:center}
+.copied{color:var(--teal)!important;border-color:var(--teal)!important}
+
+footer{padding:56px 0 70px;border-top:1px solid var(--line)}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.foot .big{font-size:clamp(1.6rem,4.6vw,2.6rem);font-weight:800}
+.foot small{color:var(--muted);display:block;margin-top:6px}
+.totop{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:12px 24px;font-weight:600}
+.totop:hover{border-color:var(--gold);color:var(--gold2)}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">BILAL <b>AZAD</b></div>
+  <div class="navlinks">
+    <a href="#work" data-en="Work" data-ur="کام">Work</a>
+    <a href="#capabilities" data-en="Capabilities" data-ur="مہارتیں">Capabilities</a>
+    <a href="#books" data-en="Books" data-ur="کتابیں">Books</a>
+    <a href="#process" data-en="Process" data-ur="طریقۂ کار">Process</a>
+  </div>
+  <div class="navright">
+    <button class="langbtn" id="langBtn" aria-label="Switch language">اردو</button>
+    <a class="cta" href="#start" data-en="Start a Project" data-ur="پراجیکٹ شروع کریں">Start a Project</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="eyebrow"><span class="dot"></span><span data-en="Researcher · Writer · Lahore, Pakistan" data-ur="محقق · مصنف · لاہور، پاکستان">Researcher · Writer · Lahore, Pakistan</span></div>
+    <h1 id="heroName">
+      <span class="line"><span data-en="Bilal" data-ur="بلال">Bilal</span></span>
+      <span class="line"><span class="outline" data-en="Shoukat" data-ur="شوکت">Shoukat</span></span>
+      <span class="line"><span class="serif" data-en="Azad" data-ur="آزاد">Azad</span></span>
+    </h1>
+    <p class="roleline">
+      <span data-en="I turn deep research into writing that moves people —" data-ur="میں گہری تحقیق کو ایسی تحریر میں بدلتا ہوں جو دلوں کو چھوئے —">I turn deep research into writing that moves people —</span>
+      <span class="rot" id="rotator">long-form research</span>
+    </p>
+    <div class="hero-btns">
+      <a class="btn btn-gold" href="#work"><span data-en="See Selected Work" data-ur="منتخب کام دیکھیں">See Selected Work</span> <span aria-hidden="true">↓</span></a>
+      <a class="btn btn-ghost" href="#start" data-en="Start a Project" data-ur="پراجیکٹ شروع کریں">Start a Project</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="num"><span data-count="10">0</span></div><div class="lbl" data-en="Urdu books published" data-ur="اردو کتابیں شائع شدہ">Urdu books published</div></div>
+      <div class="stat"><div class="num"><span data-count="16">0</span></div><div class="lbl" data-en="Languages in my publication network" data-ur="اشاعتی نیٹ ورک کی زبانیں">Languages in my publication network</div></div>
+      <div class="stat"><div class="num"><span data-count="100">0</span>%</div><div class="lbl" data-en="Original, evidence-led writing" data-ur="اصل، شواہد پر مبنی تحریر">Original, evidence-led writing</div></div>
+    </div>
+  </div>
+  <div class="scrollhint" data-en="Scroll" data-ur="نیچے دیکھیں">Scroll</div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="mq-track" id="mqTrack"></div></div>
+
+<section>
+  <div class="wrap">
+    <p class="manifesto" id="manifesto"></p>
+  </div>
+</section>
+
+<section id="work" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker" data-en="Selected Work" data-ur="منتخب کام">Selected Work</div>
+        <h2><span data-en="Work that carries" data-ur="ایسا کام جو">Work that carries</span> <span class="serif" data-en="weight." data-ur="وزن رکھتا ہے۔">weight.</span></h2>
+      </div>
+      <p class="sec-note" data-en="Four disciplines, one standard: every claim earned, every sentence alive. Filter to explore." data-ur="چار شعبے، ایک معیار: ہر دعویٰ ثابت، ہر جملہ زندہ۔ دیکھنے کے لیے فلٹر کریں۔">Four disciplines, one standard: every claim earned, every sentence alive. Filter to explore.</p>
+    </div>
+
+    <div class="filters reveal" role="tablist" aria-label="Filter work">
+      <button class="fbtn on" data-filter="all" data-en="All" data-ur="تمام">All</button>
+      <button class="fbtn" data-filter="research" data-en="Research" data-ur="تحقیق">Research</button>
+      <button class="fbtn" data-filter="writing" data-en="Writing" data-ur="تحریر">Writing</button>
+      <button class="fbtn" data-filter="digital" data-en="Digital" data-ur="ڈیجیٹل">Digital</button>
+    </div>
+
+    <div class="grid" id="workGrid"></div>
+  </div>
+</section>
+
+<section id="capabilities" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker" data-en="Capabilities" data-ur="مہارتیں">Capabilities</div>
+        <h2><span data-en="What I can do" data-ur="میں آپ کے لیے">What I can do</span> <span class="serif" data-en="for you" data-ur="کیا کر سکتا ہوں">for you</span></h2>
+      </div>
+    </div>
+    <div id="capList"></div>
+  </div>
+</section>
+
+<section class="books" id="books">
+  <div class="wrap books-flex">
+    <div class="big10 reveal" aria-hidden="true">10</div>
+    <div class="reveal">
+      <div class="sec-kicker" data-en="The Books" data-ur="کتابیں">The Books</div>
+      <h2><span data-en="Ten Urdu books." data-ur="دس اردو کتابیں۔">Ten Urdu books.</span><br><span class="serif" data-en="One lifelong inquiry." data-ur="ایک عمر بھر کی جستجو۔">One lifelong inquiry.</span></h2>
+      <p data-en="History, faith, society and the human story — researched from primary sources, written without fear, and published for readers who still believe a book can change a mind." data-ur="تاریخ، ایمان، معاشرہ اور انسان کی کہانی — بنیادی مآخذ سے تحقیق، بے خوف تحریر، اور ان قارئین کے لیے اشاعت جو اب بھی مانتے ہیں کہ کتاب ذہن بدل سکتی ہے۔">History, faith, society and the human story — researched from primary sources, written without fear, and published for readers who still believe a book can change a mind.</p>
+      <div class="hero-btns">
+        <a class="btn btn-gold" href="#start" data-en="Commission Writing" data-ur="تحریر کا کام دیں">Commission Writing</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker" data-en="Process" data-ur="طریقۂ کار">Process</div>
+        <h2><span data-en="From question to" data-ur="سوال سے">From question to</span> <span class="serif" data-en="published work" data-ur="شائع شدہ کام تک">published work</span></h2>
+      </div>
+    </div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="start" id="start">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker" data-en="Start a Project" data-ur="پراجیکٹ شروع کریں">Start a Project</div>
+        <h2><span data-en="Tell me what you are" data-ur="بتائیں آپ کیا">Tell me what you are</span> <span class="serif" data-en="building." data-ur="بنا رہے ہیں۔">building.</span></h2>
+      </div>
+      <p class="sec-note" data-en="Pick a few options and your project brief writes itself — copy it and send it anywhere." data-ur="چند انتخاب کریں، آپ کا پراجیکٹ بریف خود تیار ہو جائے گا — کاپی کر کے کہیں بھی بھیج دیں۔">Pick a few options and your project brief writes itself — copy it and send it anywhere.</p>
+    </div>
+
+    <div class="brief">
+      <div class="reveal">
+        <div class="field">
+          <label data-en="I need help with" data-ur="مجھے مدد چاہیے">I need help with</label>
+          <div class="opts" id="optType"></div>
+        </div>
+        <div class="field">
+          <label data-en="Timeline" data-ur="وقت">Timeline</label>
+          <div class="opts" id="optTime"></div>
+        </div>
+        <div class="field">
+          <label for="briefMsg" data-en="About the project" data-ur="پراجیکٹ کے بارے میں">About the project</label>
+          <textarea id="briefMsg" data-en-ph="A few lines about your project, audience and goal…" data-ur-ph="اپنے پراجیکٹ، قارئین اور مقصد کے بارے میں چند سطریں…" placeholder="A few lines about your project, audience and goal…"></textarea>
+        </div>
+      </div>
+      <div class="brief-out reveal">
+        <h3 data-en="Your project brief" data-ur="آپ کا پراجیکٹ بریف">Your project brief</h3>
+        <pre id="briefOut"></pre>
+        <button class="btn btn-gold copybtn" id="copyBtn" data-en="Copy Brief" data-ur="بریف کاپی کریں">Copy Brief</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="big">Bilal Shoukat <span class="serif" style="color:var(--gold2)">Azad</span></div>
+      <small data-en="Researcher & writer — Lahore, Pakistan" data-ur="محقق و مصنف — لاہور، پاکستان">Researcher &amp; writer — Lahore, Pakistan</small>
+    </div>
+    <button class="totop" id="toTop" data-en="Back to top ↑" data-ur="اوپر واپس ↑">Back to top ↑</button>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var lang = "en";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Data ---------- */
+var ROLES = {
+  en:["long-form research","Urdu literature","evidence-led essays","digital publishing","content that lasts"],
+  ur:["طویل تحقیقی تحریر","اردو ادب","شواہد پر مبنی مضامین","ڈیجیٹل اشاعت","پائیدار مواد"]
+};
+var MARQUEE = {
+  en:["Research","Writing","Urdu Books","Digital Publishing","Content Strategy","Translation"],
+  ur:["تحقیق","تحریر","اردو کتابیں","ڈیجیٹل اشاعت","مواد کی حکمتِ عملی","ترجمہ"]
+};
+var MANIFESTO = {
+  en:"Good writing is not decoration. It is [[evidence]], arranged with courage — research that respects the reader, and prose that [[refuses to bore]] them.",
+  ur:"اچھی تحریر سجاوٹ نہیں ہوتی۔ یہ [[شواہد]] ہیں، جرات کے ساتھ ترتیب دیے ہوئے — ایسی تحقیق جو قاری کا احترام کرے، اور ایسی نثر جو [[بور کرنے سے انکار]] کرے۔"
+};
+var WORK = [
+ {cat:"research", num:"01", tag:{en:"Research",ur:"تحقیق"},
+  title:{en:"Long-Form Research & Essays",ur:"طویل تحقیق و مضامین"},
+  desc:{en:"Deep-dive investigations into history, faith and society — built on primary sources, written to be read to the last line.",ur:"تاریخ، ایمان اور معاشرے پر گہری تحقیق — بنیادی مآخذ پر مبنی، آخری سطر تک پڑھی جانے والی تحریر۔"},
+  chips:{en:["Primary sources","Fact-checked","Long-form"],ur:["بنیادی مآخذ","تصدیق شدہ","طویل تحریر"]},
+  art:"orbit"},
+ {cat:"writing", num:"02", tag:{en:"Writing",ur:"تحریر"},
+  title:{en:"Books & Urdu Literature",ur:"کتابیں اور اردو ادب"},
+  desc:{en:"Ten published Urdu books and counting — narrative non-fiction and literary work with a voice readers recognise.",ur:"دس شائع شدہ اردو کتابیں اور سلسلہ جاری — بیانیہ غیر افسانوی اور ادبی کام، پہچانی جانے والی آواز کے ساتھ۔"},
+  chips:{en:["10 Urdu books","Narrative craft","Editing"],ur:["10 اردو کتابیں","بیانیہ فن","ادارت"]},
+  art:"waves"},
+ {cat:"digital", num:"03", tag:{en:"Digital",ur:"ڈیجیٹل"},
+  title:{en:"Multilingual Digital Publishing",ur:"کثیر لسانی ڈیجیٹل اشاعت"},
+  desc:{en:"A publication network reaching readers in sixteen languages — soul translation, never word-for-word, on every platform.",ur:"سولہ زبانوں میں قارئین تک پہنچنے والا اشاعتی نیٹ ورک — روح کا ترجمہ، لفظ بہ لفظ نہیں، ہر پلیٹ فارم پر۔"},
+  chips:{en:["16 languages","Web & app","SEO"],ur:["16 زبانیں","ویب و ایپ","SEO"]},
+  art:"grid"},
+ {cat:"digital", num:"04", tag:{en:"Digital",ur:"ڈیجیٹل"},
+  title:{en:"Content Strategy & Creation",ur:"مواد کی حکمتِ عملی و تخلیق"},
+  desc:{en:"Editorial systems for brands and publications: calendars, formats and stories that compound instead of expiring.",ur:"برانڈز اور اشاعتوں کے لیے ادارتی نظام: کیلنڈر، فارمیٹس اور ایسی کہانیاں جو ختم ہونے کے بجائے بڑھتی ہیں۔"},
+  chips:{en:["Strategy","Social content","Editorial"],ur:["حکمتِ عملی","سوشل مواد","ادارت"]},
+  art:"rings"}
+];
+var CAPS = [
+ {t:{en:"Research & Analysis",ur:"تحقیق و تجزیہ"}, d:{en:"Source-led investigation, literature review and synthesis that decision-makers can trust.",ur:"مآخذ پر مبنی تحقیق، ادب کا جائزہ اور ایسا خلاصہ جس پر فیصلہ ساز اعتماد کر سکیں۔"}},
+ {t:{en:"Writing & Ghostwriting",ur:"تحریر و گھوسٹ رائٹنگ"}, d:{en:"Books, essays and speeches in your voice — sharper than you left them.",ur:"کتابیں، مضامین اور تقاریر آپ کی آواز میں — پہلے سے زیادہ تیز اور پختہ۔"}},
+ {t:{en:"Editing & Proofreading",ur:"ادارت و پروف ریڈنگ"}, d:{en:"Structure, flow and language polished until nothing stands between reader and idea.",ur:"ساخت، روانی اور زبان اس قدر نکھاری ہوئی کہ قاری اور خیال کے درمیان کچھ حائل نہ ہو۔"}},
+ {t:{en:"Digital Publishing",ur:"ڈیجیٹل اشاعت"}, d:{en:"Websites, apps and multilingual editions that carry your work to the world.",ur:"ویب سائٹس، ایپس اور کثیر لسانی ایڈیشن جو آپ کا کام دنیا تک پہنچائیں۔"}}
+];
+var STEPS = [
+ {t:{en:"Listen",ur:"سنیں"}, d:{en:"Your goal, audience and constraints — understood before a word is written.",ur:"آپ کا مقصد، قارئین اور حدود — ایک لفظ لکھنے سے پہلے سمجھے ہوئے۔"}},
+ {t:{en:"Research",ur:"تحقیق"}, d:{en:"Primary sources first. Every claim traced, every fact earned.",ur:"بنیادی مآخذ پہلے۔ ہر دعویٰ ماخذ تک، ہر حقیقت ثابت شدہ۔"}},
+ {t:{en:"Write",ur:"تحریر"}, d:{en:"Drafts with rhythm and rigour, revised with you at every stage.",ur:"آہنگ اور پختگی کے ساتھ مسودے، ہر مرحلے پر آپ کے ساتھ نظرثانی۔"}},
+ {t:{en:"Publish",ur:"اشاعت"}, d:{en:"Formatted, optimised and released where your readers actually are.",ur:"فارمیٹ، آپٹیمائز اور وہیں شائع جہاں آپ کے قارئین واقعی ہیں۔"}}
+];
+var BRIEF_TYPES = {
+  en:["Research report","Book / ghostwriting","Essays & articles","Content strategy","Digital publishing"],
+  ur:["تحقیقی رپورٹ","کتاب / گھوسٹ رائٹنگ","مضامین","مواد کی حکمتِ عملی","ڈیجیٹل اشاعت"]
+};
+var BRIEF_TIMES = {
+  en:["This month","1–3 months","Long-term"],
+  ur:["اس مہینے","1 تا 3 مہینے","طویل مدت"]
+};
+var selType = 0, selTime = 0;
+
+/* ---------- Card art (original inline SVG) ---------- */
+function art(kind){
+  var g = '<defs><linearGradient id="g'+kind+'" x1="0" y1="0" x2="1" y2="1">'
+        + '<stop offset="0" stop-color="#16233a"/><stop offset="1" stop-color="#0a0e14"/></linearGradient></defs>'
+        + '<rect width="600" height="300" fill="url(#g'+kind+')"/>';
+  if(kind==="orbit"){
+    g += '<circle cx="300" cy="150" r="34" fill="#d9a441"/>'
+       + '<ellipse cx="300" cy="150" rx="190" ry="64" fill="none" stroke="#2dd4bf" stroke-width="1.6" opacity=".8"/>'
+       + '<ellipse cx="300" cy="150" rx="140" ry="110" fill="none" stroke="#f0c56b" stroke-width="1.2" opacity=".55" transform="rotate(-18 300 150)"/>'
+       + '<circle cx="470" cy="118" r="7" fill="#2dd4bf"/><circle cx="176" cy="196" r="5" fill="#f2ecdd"/>';
+  } else if(kind==="waves"){
+    for(var i=0;i<6;i++){
+      g += '<path d="M0 '+(70+i*34)+' Q 150 '+(30+i*34)+' 300 '+(70+i*34)+' T 600 '+(70+i*34)+'" fill="none" stroke="'+(i%2?"#2dd4bf":"#d9a441")+'" stroke-width="1.6" opacity="'+(0.85-i*0.11)+'"/>';
+    }
+  } else if(kind==="grid"){
+    for(var x=0;x<12;x++)for(var y=0;y<6;y++){
+      var hot = (x*7+y*3)%11===0;
+      g += '<circle cx="'+(40+x*48)+'" cy="'+(35+y*46)+'" r="'+(hot?6:3)+'" fill="'+(hot?"#d9a441":"#3d5a80")+'" opacity="'+(hot?1:.75)+'"/>';
+    }
+  } else {
+    for(var r=118;r>18;r-=20){
+      g += '<circle cx="300" cy="150" r="'+r+'" fill="none" stroke="'+(r%40<20?"#d9a441":"#2dd4bf")+'" stroke-width="1.4" opacity="'+(0.35+ (118-r)/160)+'"/>';
+    }
+    g += '<circle cx="300" cy="150" r="9" fill="#f0c56b"/>';
+  }
+  return '<svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+g+'</svg>';
+}
+
+/* ---------- Renderers ---------- */
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+function renderMarquee(){
+  var items = MARQUEE[lang].map(function(m){return "<span>"+esc(m)+"<i>✦</i></span>";}).join("");
+  document.getElementById("mqTrack").innerHTML = items + items;
+}
+function renderManifesto(){
+  var inHl = false;
+  var words = MANIFESTO[lang].split(" ").map(function(w){
+    var hl = inHl;
+    if(w.indexOf("[[") === 0){ hl = true; inHl = true; w = w.slice(2); }
+    if(w.indexOf("]]") !== -1){ w = w.replace("]]",""); inHl = false; }
+    return '<span class="w'+(hl ? " hl" : "")+'">'+esc(w)+'</span>';
+  });
+  document.getElementById("manifesto").innerHTML = words.join(" ");
+}
+function renderWork(){
+  document.getElementById("workGrid").innerHTML = WORK.map(function(w){
+    return '<article class="card reveal in" data-cat="'+w.cat+'">'
+      + '<div class="card-art">'+art(w.art)+'<div class="card-num">'+w.num+' / 04</div></div>'
+      + '<div class="card-body"><div class="card-tag">'+esc(w.tag[lang])+'</div>'
+      + '<h3>'+esc(w.title[lang])+'</h3><p>'+esc(w.desc[lang])+'</p>'
+      + '<div class="card-meta">'+w.chips[lang].map(function(c){return '<span class="chip">'+esc(c)+'</span>';}).join("")+'</div>'
+      + '</div></article>';
+  }).join("");
+  bindTilt();
+}
+function renderCaps(){
+  document.getElementById("capList").innerHTML = CAPS.map(function(c,i){
+    return '<div class="cap-row reveal"><div class="cap-idx">0'+(i+1)+'</div>'
+      + '<div><h3>'+esc(c.t[lang])+'</h3><p>'+esc(c.d[lang])+'</p></div>'
+      + '<div class="cap-arrow" aria-hidden="true">→</div></div>';
+  }).join("");
+}
+function renderSteps(){
+  document.getElementById("steps").innerHTML = STEPS.map(function(s,i){
+    return '<div class="step reveal"><div class="n">'+(lang==="ur"?"مرحلہ ":"STEP ")+"0"+(i+1)+'</div>'
+      + '<h3>'+esc(s.t[lang])+'</h3><p>'+esc(s.d[lang])+'</p></div>';
+  }).join("");
+}
+function renderOpts(){
+  function build(id, arr, sel, cb){
+    var el = document.getElementById(id);
+    el.innerHTML = arr.map(function(o,i){
+      return '<button type="button" class="opt'+(i===sel?" on":"")+'" data-i="'+i+'">'+esc(o)+'</button>';
+    }).join("");
+    Array.prototype.forEach.call(el.children,function(btn){
+      btn.addEventListener("click",function(){ cb(+btn.dataset.i); });
+    });
+  }
+  build("optType", BRIEF_TYPES[lang], selType, function(i){ selType=i; renderOpts(); renderBrief(); });
+  build("optTime", BRIEF_TIMES[lang], selTime, function(i){ selTime=i; renderOpts(); renderBrief(); });
+}
+function renderBrief(){
+  var msg = document.getElementById("briefMsg").value.trim();
+  var lines = lang==="ur"
+    ? ["السلام علیکم بلال،","","پراجیکٹ: "+BRIEF_TYPES.ur[selType],
+       "وقت: "+BRIEF_TIMES.ur[selTime],
+       "تفصیل: "+(msg||"—"),"","براہ کرم اگلے قدم سے آگاہ کریں۔ شکریہ۔"]
+    : ["Assalam-o-Alaikum Bilal,","","Project: "+BRIEF_TYPES.en[selType],
+       "Timeline: "+BRIEF_TIMES.en[selTime],
+       "About: "+(msg||"—"),"","Please let me know the next step. Thank you."];
+  document.getElementById("briefOut").textContent = lines.join("\n");
+}
+
+/* ---------- Language ---------- */
+function applyLang(){
+  document.documentElement.lang = lang==="ur" ? "ur" : "en";
+  document.documentElement.dir = lang==="ur" ? "rtl" : "ltr";
+  document.body.classList.toggle("urdu", lang==="ur");
+  document.getElementById("langBtn").textContent = lang==="ur" ? "English" : "اردو";
+  document.querySelectorAll("[data-en]").forEach(function(el){
+    el.textContent = el.dataset[lang];
+  });
+  var ta = document.getElementById("briefMsg");
+  ta.placeholder = lang==="ur" ? ta.dataset.urPh : ta.dataset.enPh;
+  roleIdx = 0;
+  document.getElementById("rotator").textContent = ROLES[lang][0];
+  renderMarquee(); renderManifesto(); renderWork(); renderCaps(); renderSteps();
+  renderOpts(); renderBrief(); observeReveals(); lightManifesto();
+}
+document.getElementById("langBtn").addEventListener("click",function(){
+  lang = lang==="en" ? "ur" : "en";
+  applyLang();
+});
+
+/* ---------- Rotating role ---------- */
+var roleIdx = 0;
+setInterval(function(){
+  var el = document.getElementById("rotator");
+  el.classList.add("swap");
+  setTimeout(function(){
+    roleIdx = (roleIdx+1) % ROLES[lang].length;
+    el.textContent = ROLES[lang][roleIdx];
+    el.classList.remove("swap");
+  }, 360);
+}, 2600);
+
+/* ---------- Counters ---------- */
+function runCounters(){
+  document.querySelectorAll("[data-count]").forEach(function(el){
+    var target = +el.dataset.count, t0 = null;
+    function tick(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min((ts-t0)/1400, 1);
+      el.textContent = Math.round(target * (1-Math.pow(1-p,3)));
+      if(p<1) requestAnimationFrame(tick);
+    }
+    if(reduced){ el.textContent = target; } else requestAnimationFrame(tick);
+  });
+}
+
+/* ---------- Reveal on scroll ---------- */
+var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+},{threshold:.12}) : null;
+function observeReveals(){
+  document.querySelectorAll(".reveal:not(.in)").forEach(function(el){
+    if(io) io.observe(el); else el.classList.add("in");
+  });
+}
+
+/* ---------- Manifesto word lighting ---------- */
+function lightManifesto(){
+  var words = document.querySelectorAll("#manifesto .w");
+  if(reduced || !("IntersectionObserver" in window)){
+    words.forEach(function(w){ w.classList.add("lit"); }); return;
+  }
+  function onScroll(){
+    var r = document.getElementById("manifesto").getBoundingClientRect();
+    var vh = window.innerHeight;
+    var p = Math.min(Math.max((vh*0.88 - r.top) / (r.height + vh*0.35), 0), 1);
+    var n = Math.floor(p * words.length);
+    words.forEach(function(w,i){ w.classList.toggle("lit", i < n); });
+  }
+  window.removeEventListener("scroll", window.__mfScroll || function(){});
+  window.__mfScroll = onScroll;
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+}
+
+/* ---------- Work filter ---------- */
+document.querySelectorAll(".fbtn").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    document.querySelectorAll(".fbtn").forEach(function(b){ b.classList.remove("on"); });
+    btn.classList.add("on");
+    var f = btn.dataset.filter;
+    document.querySelectorAll("#workGrid .card").forEach(function(card){
+      card.classList.toggle("hide", f!=="all" && card.dataset.cat!==f);
+    });
+  });
+});
+
+/* ---------- Card tilt ---------- */
+function bindTilt(){
+  if(reduced || !window.matchMedia("(hover:hover)").matches) return;
+  document.querySelectorAll("#workGrid .card").forEach(function(card){
+    card.addEventListener("pointermove",function(e){
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX-r.left)/r.width - .5, y = (e.clientY-r.top)/r.height - .5;
+      card.style.transform = "perspective(900px) rotateY("+(x*6)+"deg) rotateX("+(-y*6)+"deg) translateY(-4px)";
+    });
+    card.addEventListener("pointerleave",function(){ card.style.transform=""; });
+  });
+}
+
+/* ---------- Brief copy ---------- */
+document.getElementById("briefMsg").addEventListener("input", renderBrief);
+document.getElementById("copyBtn").addEventListener("click",function(){
+  var btn = this, text = document.getElementById("briefOut").textContent;
+  function done(){
+    var old = btn.textContent;
+    btn.textContent = lang==="ur" ? "کاپی ہو گیا ✓" : "Copied ✓";
+    btn.classList.add("copied");
+    setTimeout(function(){ btn.textContent = old; btn.classList.remove("copied"); }, 2000);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta); done();
+  }
+});
+document.getElementById("toTop").addEventListener("click",function(){
+  window.scrollTo({top:0, behavior: reduced ? "auto" : "smooth"});
+});
+
+/* ---------- Hero canvas: drifting constellation ---------- */
+(function(){
+  var cv = document.getElementById("stars"), ctx = cv.getContext("2d");
+  var pts = [], W = 0, H = 0, mouse = {x:-9999,y:-9999};
+  function size(){
+    var r = cv.parentElement.getBoundingClientRect();
+    W = cv.width = Math.floor(r.width); H = cv.height = Math.floor(r.height);
+    var n = Math.min(90, Math.floor(W*H/16000));
+    pts = [];
+    for(var i=0;i<n;i++) pts.push({
+      x:Math.random()*W, y:Math.random()*H,
+      vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35,
+      r:Math.random()*1.8+.6, gold:Math.random()<.3
+    });
+  }
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    var dark = !window.matchMedia("(prefers-color-scheme: light)").matches;
+    for(var i=0;i<pts.length;i++){
+      var p = pts[i];
+      p.x += p.vx; p.y += p.vy;
+      if(p.x<0||p.x>W) p.vx*=-1;
+      if(p.y<0||p.y>H) p.vy*=-1;
+      for(var j=i+1;j<pts.length;j++){
+        var q = pts[j], dx = p.x-q.x, dy = p.y-q.y, d = dx*dx+dy*dy;
+        if(d < 130*130){
+          ctx.strokeStyle = dark ? "rgba(217,164,65,"+(0.16*(1-d/16900))+")"
+                                 : "rgba(169,118,28,"+(0.20*(1-d/16900))+")";
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke();
+        }
+      }
+      var mdx = p.x-mouse.x, mdy = p.y-mouse.y, md = mdx*mdx+mdy*mdy;
+      if(md < 170*170){
+        ctx.strokeStyle = "rgba(45,212,191,"+(0.35*(1-md/28900))+")";
+        ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(mouse.x,mouse.y); ctx.stroke();
+      }
+      ctx.fillStyle = p.gold ? "#d9a441" : (dark ? "rgba(242,236,221,.75)" : "rgba(20,26,38,.55)");
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+    }
+    if(!reduced) requestAnimationFrame(frame);
+  }
+  cv.parentElement.addEventListener("pointermove",function(e){
+    var r = cv.getBoundingClientRect();
+    mouse.x = e.clientX-r.left; mouse.y = e.clientY-r.top;
+  });
+  cv.parentElement.addEventListener("pointerleave",function(){ mouse.x=-9999; mouse.y=-9999; });
+  window.addEventListener("resize", size);
+  size(); frame();
+})();
+
+applyLang();
+runCounters();
+})();
+</script>
+</body>
+</html>
